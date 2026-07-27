@@ -1,0 +1,24 @@
+---
+- name: Show OS family
+  debug:
+    var: ansible_os_family
+
+- name: Show nginx_package
+  debug:
+    var: nginx_package
+    
+- name: Install nginx
+  package:
+    name: "{{ nginx_package[ansible_os_family] }}"
+    state: present
+  tags:
+    - nginx
+
+- name: Enable nginx
+  service:
+    name: nginx
+    enabled: true
+    state: started
+  notify: Restart nginx
+  tags:
+    - nginx

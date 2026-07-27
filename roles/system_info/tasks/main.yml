@@ -1,0 +1,26 @@
+---
+- name: Disk usage
+  command: df -h
+  register: disk
+  changed_when: false
+  tags:
+    - info
+
+- name: Memory usage
+  command: free -h
+  register: memory
+  changed_when: false
+  tags:
+    - info
+
+- name: Show disk
+  debug:
+    var: disk.stdout_lines
+  tags:
+    - info
+
+- name: Show memory
+  debug:
+    var: memory.stdout_lines
+  tags:
+    - info

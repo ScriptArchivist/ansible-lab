@@ -1,0 +1,4 @@
+---
+# Copy this file to all.yml and replace the placeholder values.
+
+ansible_become_password: "<your_sudo_password>"

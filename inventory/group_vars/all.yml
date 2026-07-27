@@ -1,0 +1,3 @@
+nginx_package:
+  Debian: nginx
+  RedHat: nginx

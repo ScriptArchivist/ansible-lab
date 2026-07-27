@@ -1,0 +1,18 @@
+# SSH
+keys/authorized_keys
+*.pem
+id_rsa*
+
+# Vault
+vault/.vault_pass
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# Ansible
+*.retry

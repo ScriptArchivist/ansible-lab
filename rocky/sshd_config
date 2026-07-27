@@ -1,0 +1,15 @@
+Port 22
+
+PermitRootLogin no
+
+PubkeyAuthentication yes
+
+PasswordAuthentication yes
+
+ChallengeResponseAuthentication no
+
+UsePAM no
+
+X11Forwarding no
+
+Subsystem sftp /usr/lib/openssh/sftp-server

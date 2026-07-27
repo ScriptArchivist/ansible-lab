@@ -1,0 +1,13 @@
+---
+- hosts: linux
+  become: true
+
+  vars_files:
+    - ../vault/all.yml
+
+  roles:
+    - role: common
+      tags: nginx
+
+    - role: system_info
+      tags: info

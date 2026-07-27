@@ -1,0 +1,20 @@
+services:
+  ubuntu:
+    build:
+      context: .
+      dockerfile: ubuntu/Dockerfile
+    container_name: ubuntu-server
+    hostname: ubuntu-server
+    ports:
+      - "2222:22"
+    restart: unless-stopped
+
+  rocky:
+    build:
+      context: .
+      dockerfile: rocky/Dockerfile
+    container_name: rocky-server
+    hostname: rocky-server
+    ports:
+      - "2223:22"
+    restart: unless-stopped
