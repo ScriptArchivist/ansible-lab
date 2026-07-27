@@ -47,3 +47,79 @@ ansible-lab/
 - Docker
 - Docker Compose
 - Ansible 2.17+
+
+
+## Initial setup
+
+Clone repository
+
+```bash
+git clone https://github.com/ScriptArchivist/ansible-lab.git
+cd ansible-lab
+```
+
+
+### Configure SSH key
+
+Copy example file
+
+```bash
+cp keys/authorized_keys.example keys/authorized_keys
+```
+
+Replace the placeholder with your own SSH public key.
+
+
+### Configure Vault
+
+```bash
+cp vault/all.yml.example vault/all.yml
+```
+
+Fill in your own values.
+
+Encrypt the file:
+
+```bash
+ansible-vault encrypt vault/all.yml
+```
+
+
+## Start lab
+
+```bash
+docker compose up -d --build
+```
+
+
+## Useful commands
+
+Check syntax
+
+```bash
+ansible-playbook playbooks/first-project.yml --syntax-check --ask-vault-pass
+```
+
+Dry Run
+
+```bash
+ansible-playbook playbooks/first-project.yml --check --ask-vault-pass
+```
+
+Run only nginx
+
+```bash
+ansible-playbook playbooks/first-project.yml --tags nginx --ask-vault-pass
+```
+
+Run only Ubuntu
+
+```bash
+ansible-playbook playbooks/first-project.yml --limit ubuntu --ask-vault-pass
+```
+
+Run all playbook
+
+```bash
+ansible-playbook playbooks/first-project.yml --ask-vault-pass
+```
