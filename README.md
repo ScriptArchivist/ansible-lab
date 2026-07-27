@@ -26,6 +26,7 @@
 
 ## Project structure
 
+```text
 ansible-lab/
 ├── inventory/
 │   ├── hosts.ini
@@ -38,6 +39,7 @@ ansible-lab/
 ├── docker-compose.yml
 ├── ansible.cfg
 └── README.md
+```
 
 
 ## Requirements
